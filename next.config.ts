@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  reactCompiler: true,
+  async redirects() {
+    return [
+      { source: "/resume.pdf", destination: "/resume", permanent: false },
+      { source: "/resume-latest.pdf", destination: "/resume", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

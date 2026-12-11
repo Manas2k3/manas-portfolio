@@ -1,102 +1,67 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import Link from "next/link";
+import { portfolio, siteUrl } from "@/lib/portfolio";
 import "./globals.css";
 
-// Base URL used for metadata and canonical links. Defaults to the
-// Vercel project domain that will be created when you connect the repo.
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "https://manas-portfolio.vercel.app";
-export const metadataBase = new URL(baseUrl);
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
-
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
   subsets: ["latin"],
-  display: "swap",
-  weight: ["500", "600", "700"],
+  variable: "--font-space",
 });
+
+const title = `${portfolio.name} | Flutter / Mobile Engineer`;
+const description =
+  "Flutter and Android work by Manas Ranjan Sethi. See the engineering behind GI Bud’s meal scanner, plus work on mobile apps and computer vision.";
 
 export const metadata: Metadata = {
-  title: "Manas Ranjan Sethi — Mobile & AI Product Engineer",
-  description:
-    "I build AI-powered mobile products that ship and scale. Flutter developer, on-device ML & cloud inference, Smart India Hackathon 2023 Winner.",
-  keywords: [
-    "Manas Ranjan Sethi",
-    "Mobile Engineer",
-    "AI Engineer",
-    "Flutter Developer",
-    "Machine Learning",
-    "TFLite",
-    "Product Engineer",
-  ],
-  authors: [{ name: "Manas Ranjan Sethi" }],
-  creator: "Manas Ranjan Sethi",
+  metadataBase: new URL(siteUrl),
+  title: { default: title, template: `%s | ${portfolio.name}` },
+  description,
+  icons: { icon: "/favicon.svg" },
   openGraph: {
+    title,
+    description,
+    url: siteUrl,
+    siteName: portfolio.name,
     type: "website",
-    locale: "en_US",
-    title: "Manas Ranjan Sethi — Mobile & AI Product Engineer",
-    description:
-      "I build AI-powered mobile products that ship and scale. Flutter developer, on-device ML & cloud inference.",
-    siteName: "Manas Ranjan Sethi",
+    images: [{ url: "/FeatureGraphic-GI-Bud.png", alt: "GI Bud feature graphic" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Manas Ranjan Sethi — Mobile & AI Product Engineer",
-    description:
-      "I build AI-powered mobile products that ship and scale.",
-  },
-  robots: {
-    index: true,
-    follow: true,
+    title,
+    description,
+    images: ["/FeatureGraphic-GI-Bud.png"],
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Manas Ranjan Sethi",
-  jobTitle: "Mobile & AI Product Engineer",
-  url: baseUrl,
-  sameAs: [
-    "https://github.com/Manas2k3"
-  ],
-  knowsAbout: [
-    "Flutter",
-    "Dart",
-    "Machine Learning",
-    "TensorFlow Lite",
-    "Firebase",
-    "Google Cloud Platform",
-  ],
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <head>
-        {/* Custom favicon and touch icon */}
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="alternate icon" href="/favicon.svg" />
-        <link rel="apple-touch-icon" href="/favicon.svg" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
-      <body style={{ fontFamily: "var(--font-inter)" }}>
-        <a href="#main-content" className="skip-to-content">
-          Skip to main content
-        </a>
-        {children}
+      <body>
+        <a href="#main-content" className="skip-link">Skip to content</a>
+        <header className="site-header">
+          <div className="shell header-inner">
+            <Link className="wordmark" href="/">{portfolio.name}</Link>
+            <nav aria-label="Main navigation">
+              <Link href="/#projects">Work</Link>
+              <Link href="/#about">About</Link>
+              <Link href="/resume">Résumé</Link>
+              <Link href="/#contact">Contact</Link>
+            </nav>
+          </div>
+        </header>
+        <main id="main-content" tabIndex={-1}>{children}</main>
+        <footer className="site-footer">
+          <div className="shell footer-inner">
+            <p>{portfolio.name}</p>
+            <nav aria-label="Contact and profiles">
+              <a href={`mailto:${portfolio.email}`}>Email</a>
+              <a href={portfolio.github}>GitHub</a>
+              <a href={portfolio.linkedin}>LinkedIn</a>
+            </nav>
+          </div>
+        </footer>
       </body>
     </html>
   );
