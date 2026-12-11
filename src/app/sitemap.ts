@@ -1,12 +1,8 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/portfolio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    return [
-        {
-            url: "https://manasrsethi.dev",
-            lastModified: new Date(),
-            changeFrequency: "monthly",
-            priority: 1,
-        },
-    ];
+  return ["/", "/work/gi-bud", "/resume"].map((path) => ({
+    url: new URL(path, siteUrl).href,
+  }));
 }
